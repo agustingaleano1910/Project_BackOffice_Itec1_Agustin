@@ -1,3 +1,5 @@
+package ar.edu.itec1;
+
 import ar.edu.itec1.config.AppConfig;
 
 public class Main {
