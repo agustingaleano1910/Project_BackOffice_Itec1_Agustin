@@ -1,32 +1,31 @@
 package ar.edu.itec1.model.entity;
 
-import ar.edu.itec.backoffice.model.enums.CourseStatus;
+import ar.edu.itec1.model.enums.CourseStatus;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 
 
 public class StudentEnrollment { //AlumnoInscripto
-    private Long id;
-    
+
     private Double finalGrade;
-    
+
     private CourseStatus finalState; // REGULAR, APROBADO, RECURSA
 
     private StudentCareer studentCareer;
 
     private SubjectSection subjectSection;
 
-    private List<Grade> grades = new ArrayList<>();
-
-    private List<Attendance> attendances = new ArrayList<>();
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public StudentEnrollment(Double finalGrade, CourseStatus finalState, StudentCareer studentCareer, SubjectSection subjectSection) {
+        if (studentCareer == null) {
+            throw new IllegalArgumentException("La carrera del alumno no puede ser null");
+        }
+        if (subjectSection == null) {
+            throw new IllegalArgumentException("La comisión no puede ser null");
+        }
+        this.finalGrade = finalGrade;
+        this.finalState = finalState;
+        this.studentCareer = studentCareer;
+        this.subjectSection = subjectSection;
     }
 
     public Double getFinalGrade() {
@@ -50,6 +49,9 @@ public class StudentEnrollment { //AlumnoInscripto
     }
 
     public void setStudentCareer(StudentCareer studentCareer) {
+        if (studentCareer == null) {
+            throw new IllegalArgumentException("La carrera del alumno no puede ser null");
+        }
         this.studentCareer = studentCareer;
     }
 
@@ -58,22 +60,28 @@ public class StudentEnrollment { //AlumnoInscripto
     }
 
     public void setSubjectSection(SubjectSection subjectSection) {
+        if (subjectSection == null) {
+            throw new IllegalArgumentException("La comisión no puede ser null");
+        }
         this.subjectSection = subjectSection;
     }
 
-    public List<Grade> getGrades() {
-        return grades;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof StudentEnrollment)) return false;
+        StudentEnrollment that = (StudentEnrollment) o;
+        return Objects.equals(studentCareer, that.studentCareer)
+                && Objects.equals(subjectSection, that.subjectSection);
     }
 
-    public void setGrades(List<Grade> grades) {
-        this.grades = grades;
+    @Override
+    public int hashCode() {
+        return Objects.hash(studentCareer, subjectSection);
     }
 
-    public List<Attendance> getAttendances() {
-        return attendances;
-    }
-
-    public void setAttendances(List<Attendance> attendances) {
-        this.attendances = attendances;
+    @Override
+    public String toString() {
+        return studentCareer + " - " + subjectSection;
     }
 }

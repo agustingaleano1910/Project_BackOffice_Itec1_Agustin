@@ -1,11 +1,10 @@
 package ar.edu.itec1.model.entity;
 
 import java.time.LocalDate;
-
+import java.util.Objects;
 
 
 public class Attendance { //Asistencia
-    private Long id;
 
     private LocalDate date;
     private Boolean present;
@@ -14,12 +13,17 @@ public class Attendance { //Asistencia
 
     private ClassSchedule classSchedule;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public Attendance(LocalDate date, Boolean present, StudentEnrollment studentEnrollment, ClassSchedule classSchedule) {
+        if (date == null) {
+            throw new IllegalArgumentException("La fecha de asistencia no puede ser null");
+        }
+        if (studentEnrollment == null) {
+            throw new IllegalArgumentException("La inscripción del alumno no puede ser null");
+        }
+        this.date = date;
+        this.present = present;
+        this.studentEnrollment = studentEnrollment;
+        this.classSchedule = classSchedule;
     }
 
     public LocalDate getDate() {
@@ -27,6 +31,9 @@ public class Attendance { //Asistencia
     }
 
     public void setDate(LocalDate date) {
+        if (date == null) {
+            throw new IllegalArgumentException("La fecha de asistencia no puede ser null");
+        }
         this.date = date;
     }
 
@@ -43,6 +50,9 @@ public class Attendance { //Asistencia
     }
 
     public void setStudentEnrollment(StudentEnrollment studentEnrollment) {
+        if (studentEnrollment == null) {
+            throw new IllegalArgumentException("La inscripción del alumno no puede ser null");
+        }
         this.studentEnrollment = studentEnrollment;
     }
 
@@ -52,5 +62,25 @@ public class Attendance { //Asistencia
 
     public void setClassSchedule(ClassSchedule classSchedule) {
         this.classSchedule = classSchedule;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Attendance)) return false;
+        Attendance that = (Attendance) o;
+        return Objects.equals(date, that.date)
+                && Objects.equals(studentEnrollment, that.studentEnrollment)
+                && Objects.equals(classSchedule, that.classSchedule);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(date, studentEnrollment, classSchedule);
+    }
+
+    @Override
+    public String toString() {
+        return date + " - " + (Boolean.TRUE.equals(present) ? "Presente" : "Ausente");
     }
 }

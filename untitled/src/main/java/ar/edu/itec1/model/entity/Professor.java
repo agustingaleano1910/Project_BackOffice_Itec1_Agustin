@@ -1,22 +1,30 @@
 package ar.edu.itec1.model.entity;
 
-
+import java.util.Objects;
 
 public class Professor { //Profesor
-    private Long id;
-    
+
     private String firstName;
     private String lastName;
     private String dni;
     private String email;
     private String phoneNumber;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public Professor(String firstName, String lastName, String dni, String email, String phoneNumber) {
+        if (firstName == null || firstName.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede ser nulo o vacío");
+        }
+        if (lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("El apellido no puede ser nulo o vacío");
+        }
+        if (dni == null || dni.isBlank()) {
+            throw new IllegalArgumentException("El DNI no puede ser nulo o vacío");
+        }
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.dni = dni;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
     }
 
     public String getFirstName() {
@@ -24,6 +32,9 @@ public class Professor { //Profesor
     }
 
     public void setFirstName(String firstName) {
+        if (firstName == null || firstName.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede ser nulo o vacío");
+        }
         this.firstName = firstName;
     }
 
@@ -32,6 +43,9 @@ public class Professor { //Profesor
     }
 
     public void setLastName(String lastName) {
+        if (lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("El apellido no puede ser nulo o vacío");
+        }
         this.lastName = lastName;
     }
 
@@ -40,6 +54,9 @@ public class Professor { //Profesor
     }
 
     public void setDni(String dni) {
+        if (dni == null || dni.isBlank()) {
+            throw new IllegalArgumentException("El DNI no puede ser nulo o vacío");
+        }
         this.dni = dni;
     }
 
@@ -57,5 +74,27 @@ public class Professor { //Profesor
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Professor)) return false;
+        Professor professor = (Professor) o;
+        return Objects.equals(dni, professor.dni);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(dni);
+    }
+
+    @Override
+    public String toString() {
+        return getFullName() + " (DNI: " + dni + ")";
     }
 }

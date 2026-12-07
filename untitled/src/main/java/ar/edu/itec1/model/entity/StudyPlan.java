@@ -1,28 +1,26 @@
 package ar.edu.itec1.model.entity;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-
-
+import java.util.Objects;
 
 public class StudyPlan { //PlanEstudio
-    private Long id;
-    
+
     private String name;
     private LocalDate startDate;
     private LocalDate endDate;
-
     private Career career;
 
-    private List<Subject> subjects = new ArrayList<>();
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public StudyPlan(String name, LocalDate startDate, LocalDate endDate, Career career) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("El nombre del plan no puede ser nulo o vacío");
+        }
+        if (career == null) {
+            throw new IllegalArgumentException("La carrera no puede ser null");
+        }
+        this.name = name;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.career = career;
     }
 
     public String getName() {
@@ -30,6 +28,9 @@ public class StudyPlan { //PlanEstudio
     }
 
     public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("El nombre del plan no puede ser nulo o vacío");
+        }
         this.name = name;
     }
 
@@ -54,14 +55,27 @@ public class StudyPlan { //PlanEstudio
     }
 
     public void setCareer(Career career) {
+        if (career == null) {
+            throw new IllegalArgumentException("La carrera no puede ser null");
+        }
         this.career = career;
     }
 
-    public List<Subject> getSubjects() {
-        return subjects;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof StudyPlan)) return false;
+        StudyPlan studyPlan = (StudyPlan) o;
+        return Objects.equals(name, studyPlan.name);
     }
 
-    public void setSubjects(List<Subject> subjects) {
-        this.subjects = subjects;
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + career + ")";
     }
 }

@@ -1,29 +1,27 @@
 package ar.edu.itec1.model.entity;
 
-import java.util.ArrayList;
-import java.util.List;
-
-
+import java.util.Objects;
 
 public class StudentCareer { //AlumnoCarrera
-    private Long id;
 
     private Integer enrollmentYear;
 
     private Student student;
-    
+
     private Career career;
 
     private StudyPlan studyPlan;
 
-    private List<StudentEnrollment> enrollments = new ArrayList<>();
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public StudentCareer(Integer enrollmentYear, Student student, Career career) {
+        if (student == null) {
+            throw new IllegalArgumentException("El alumno no puede ser null");
+        }
+        if (career == null) {
+            throw new IllegalArgumentException("La carrera no puede ser null");
+        }
+        this.enrollmentYear = enrollmentYear;
+        this.student = student;
+        this.career = career;
     }
 
     public Integer getEnrollmentYear() {
@@ -39,6 +37,9 @@ public class StudentCareer { //AlumnoCarrera
     }
 
     public void setStudent(Student student) {
+        if (student == null) {
+            throw new IllegalArgumentException("El alumno no puede ser null");
+        }
         this.student = student;
     }
 
@@ -47,6 +48,9 @@ public class StudentCareer { //AlumnoCarrera
     }
 
     public void setCareer(Career career) {
+        if (career == null) {
+            throw new IllegalArgumentException("La carrera no puede ser null");
+        }
         this.career = career;
     }
 
@@ -58,11 +62,21 @@ public class StudentCareer { //AlumnoCarrera
         this.studyPlan = studyPlan;
     }
 
-    public List<StudentEnrollment> getEnrollments() {
-        return enrollments;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof StudentCareer)) return false;
+        StudentCareer that = (StudentCareer) o;
+        return Objects.equals(student, that.student) && Objects.equals(career, that.career);
     }
 
-    public void setEnrollments(List<StudentEnrollment> enrollments) {
-        this.enrollments = enrollments;
+    @Override
+    public int hashCode() {
+        return Objects.hash(student, career);
+    }
+
+    @Override
+    public String toString() {
+        return student.getFullName() + " - " + career.getName();
     }
 }

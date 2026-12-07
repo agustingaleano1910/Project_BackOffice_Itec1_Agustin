@@ -1,23 +1,16 @@
 package ar.edu.itec1.model.entity;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 
-
-  
 public class Career { //Carrera
-    private Long id;
 
     private String name;
 
-    private List<StudyPlan> studyPlan = new ArrayList<>();
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public Career(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("El nombre de la carrera no puede ser nulo o vacío");
+        }
+        this.name = name;
     }
 
     public String getName() {
@@ -25,14 +18,27 @@ public class Career { //Carrera
     }
 
     public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("El nombre de la carrera no puede ser nulo o vacío");
+        }
         this.name = name;
     }
 
-    public List<StudyPlan> getStudyPlan() {
-        return studyPlan;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Career)) return false;
+        Career career = (Career) o;
+        return Objects.equals(name, career.name);
     }
 
-    public void setStudyPlan(List<StudyPlan> studyPlan) {
-        this.studyPlan = studyPlan;
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 }

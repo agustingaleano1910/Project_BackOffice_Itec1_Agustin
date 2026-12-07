@@ -1,12 +1,8 @@
 package ar.edu.itec1.model.entity;
 
-import java.util.ArrayList;
-import java.util.List;
-
-
+import java.util.Objects;
 
 public class SubjectSection { //ComisionMateria
-    private Long id;
 
     // --- Relaciones (Atributos asociativos) ---
 
@@ -16,18 +12,13 @@ public class SubjectSection { //ComisionMateria
 
     private Quadrimester quadrimester;
 
-    private List<StudentEnrollment> enrolledStudents = new ArrayList<>();
-
-    private List<Exam> exams = new ArrayList<>();
-
-    private List<ClassSchedule> schedules = new ArrayList<>();
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public SubjectSection(Subject subject, Professor professor, Quadrimester quadrimester) {
+        if (subject == null) {
+            throw new IllegalArgumentException("La materia no puede ser null");
+        }
+        this.subject = subject;
+        this.professor = professor;
+        this.quadrimester = quadrimester;
     }
 
     public Subject getSubject() {
@@ -35,6 +26,9 @@ public class SubjectSection { //ComisionMateria
     }
 
     public void setSubject(Subject subject) {
+        if (subject == null) {
+            throw new IllegalArgumentException("La materia no puede ser null");
+        }
         this.subject = subject;
     }
 
@@ -54,27 +48,21 @@ public class SubjectSection { //ComisionMateria
         this.quadrimester = quadrimester;
     }
 
-    public List<StudentEnrollment> getEnrolledStudents() {
-        return enrolledStudents;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof SubjectSection)) return false;
+        SubjectSection that = (SubjectSection) o;
+        return Objects.equals(subject, that.subject) && Objects.equals(quadrimester, that.quadrimester);
     }
 
-    public void setEnrolledStudents(List<StudentEnrollment> enrolledStudents) {
-        this.enrolledStudents = enrolledStudents;
+    @Override
+    public int hashCode() {
+        return Objects.hash(subject, quadrimester);
     }
 
-    public List<Exam> getExams() {
-        return exams;
-    }
-
-    public void setExams(List<Exam> exams) {
-        this.exams = exams;
-    }
-
-    public List<ClassSchedule> getSchedules() {
-        return schedules;
-    }
-
-    public void setSchedules(List<ClassSchedule> schedules) {
-        this.schedules = schedules;
+    @Override
+    public String toString() {
+        return subject + " - " + professor + " - " + quadrimester;
     }
 }
