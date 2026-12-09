@@ -30,6 +30,10 @@ public class StudentCareerRepository {
         studentCareers.add(studentCareer);
     }
 
+    public boolean delete(StudentCareer studentCareer) {
+        return studentCareers.remove(studentCareer);
+    }
+
     public List<StudentCareer> findAll() {
         return new ArrayList<>(studentCareers);
     }

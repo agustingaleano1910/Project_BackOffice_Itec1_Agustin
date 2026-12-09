@@ -59,6 +59,20 @@ public class ClassSchedule { //HorarioClase
         this.timeSlots = timeSlots;
     }
 
+    public boolean overlaps(ClassSchedule other) {
+        if (other == null || dayOfWeek != other.dayOfWeek) {
+            return false;
+        }
+        for (TimeSlot own : timeSlots) {
+            for (TimeSlot otherSlot : other.timeSlots) {
+                if (own.overlaps(otherSlot)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
