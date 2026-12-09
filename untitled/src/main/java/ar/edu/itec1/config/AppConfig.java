@@ -14,6 +14,16 @@ import ar.edu.itec1.repository.StudyPlanRepository;
 import ar.edu.itec1.repository.SubjectRepository;
 import ar.edu.itec1.repository.SubjectSectionRepository;
 import ar.edu.itec1.repository.TimeSlotRepository;
+import ar.edu.itec1.service.AttendanceService;
+import ar.edu.itec1.service.ExamService;
+import ar.edu.itec1.service.GradeService;
+import ar.edu.itec1.service.StudentEnrollmentService;
+import ar.edu.itec1.service.StudentService;
+import ar.edu.itec1.service.impl.AttendanceServiceImpl;
+import ar.edu.itec1.service.impl.ExamServiceImpl;
+import ar.edu.itec1.service.impl.GradeServiceImpl;
+import ar.edu.itec1.service.impl.StudentEnrollmentServiceImpl;
+import ar.edu.itec1.service.impl.StudentServiceImpl;
 
 public class AppConfig {
 
@@ -38,5 +48,13 @@ public class AppConfig {
         ExamRepository examRepository = new ExamRepository();
         AttendanceRepository attendanceRepository = new AttendanceRepository();
         GradeRepository gradeRepository = new GradeRepository();
+
+        StudentService studentService = new StudentServiceImpl(
+                studentRepository, studentCareerRepository, studentEnrollmentRepository);
+        StudentEnrollmentService studentEnrollmentService = new StudentEnrollmentServiceImpl(
+                studentEnrollmentRepository, classScheduleRepository, attendanceRepository, gradeRepository);
+        AttendanceService attendanceService = new AttendanceServiceImpl(attendanceRepository);
+        ExamService examService = new ExamServiceImpl(examRepository, gradeRepository);
+        GradeService gradeService = new GradeServiceImpl(gradeRepository, attendanceService);
     }
 }

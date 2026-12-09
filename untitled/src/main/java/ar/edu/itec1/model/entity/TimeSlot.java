@@ -45,6 +45,14 @@ public class TimeSlot { //ModuloHorario
         this.endTime = endTime;
     }
 
+    public boolean overlaps(TimeSlot other) {
+        if (other == null || startTime == null || endTime == null
+                || other.startTime == null || other.endTime == null) {
+            return false;
+        }
+        return startTime.isBefore(other.endTime) && other.startTime.isBefore(endTime);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
